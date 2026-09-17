@@ -1,0 +1,42 @@
+DESIGN SYSTEM PROMPT — Drone Traffic Monitor
+Color Palette:
+
+Background (light sections): #F3F4F4
+Background (dark sections): #2C2C2C
+Primary accent / brand: #853953
+Secondary accent (darker): #612D53
+Text primary (on dark): #F3F4F4
+Text muted (on dark): #8a8a8a / #666 / #aaa / #555
+Success / online indicator: #4ade80
+Card/panel dark: #1a1a1a
+Dividers: #333 / #3a3a3a / #ddd (on light bg)
+
+Typography:
+
+Font family: system sans-serif (font-sans) for UI text; 'Courier New' monospace for data readouts, telemetry labels, and status values
+Headings: font-black, large (text-5xl/text-6xl), letter-spacing: -1.5px to -2px, ALL CAPS
+Section labels / eyebrows: text-xs, tracking-widest, uppercase, colored #853953
+Body: text-sm or text-base, leading-relaxed, muted color
+Buttons/tags: text-sm, font-bold, tracking-widest, uppercase
+
+Layout:
+
+Max content width: max-w-7xl mx-auto
+Section padding: py-24 px-8
+Grid-based layouts (2-col hero, 3-col features, 4-col steps/stats)
+gap-px grids with background color as divider (e.g. grid gap-px bg-[#ddd]) for feature card grids
+
+Component Patterns:
+
+Buttons: Sharp rectangular (no border-radius), px-8 py-4 or px-10 py-5, primary uses bg-[#853953], secondary uses transparent with border border-[#444]
+Cards/Panels: Dark panels use bg-[#1a1a1a] with border border-[#333], light cards use bg-[#F3F4F4]
+Hover on feature cards: background flips from #F3F4F4 → #2C2C2C on hover
+Badges/Pills: rounded-full, bg-[rgba(133,57,83,0.15)], border border-[rgba(133,57,83,0.4)], accent text, often with a pulsing dot
+Stats bar: bg-[#612D53], 4-col grid, large font-black number + small muted label
+Background textures: Subtle grid using linear-gradient at low opacity (rgba(133,57,83,0.08)) with 48px or 40px backgroundSize
+Radial glow: Large circle, radial-gradient(circle, rgba(133,57,83,0.18) 0%, transparent 70%), positioned off-screen corners
+SVG icons: Custom, stroke-only, stroke="#853953", strokeWidth="2", 36x36 viewBox
+Section alternation: Light (#F3F4F4) → Dark (#2C2C2C) → Light → Dark pattern across sections
+
+Routing: Uses react-router-dom <Link> for navigation. Existing routes: /live, /analytics, /control
+Tone: Military/command-center aesthetic — bold, utilitarian, high-contrast. No rounded softness. Data-forward.

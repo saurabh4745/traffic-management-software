@@ -1,0 +1,346 @@
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+
+// ── Icons ─────────────────────────────────────────────────────────────────────
+function PlusIcon({ size = 20, color = "#fff" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <line x1="12" y1="5" x2="12" y2="19" stroke={color} strokeWidth="2" strokeLinecap="round"/>
+      <line x1="5" y1="12" x2="19" y2="12" stroke={color} strokeWidth="2" strokeLinecap="round"/>
+    </svg>
+  );
+}
+
+function TrashIcon({ size = 18, color = "#ff6b6b" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14Z" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+      <line x1="10" y1="11" x2="10" y2="17" stroke={color} strokeWidth="1.5" strokeLinecap="round"/>
+      <line x1="14" y1="11" x2="14" y2="17" stroke={color} strokeWidth="1.5" strokeLinecap="round"/>
+    </svg>
+  );
+}
+
+function CheckIcon({ size = 16, color = "#4ade80" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <polyline points="20 6 9 17 4 12" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  );
+}
+
+// ── Color Config ──────────────────────────────────────────────────────────────
+const SEVERITY_CONFIG = {
+  Low:    { color: "#4ade80", bg: "rgba(74,222,128,0.12)", border: "rgba(74,222,128,0.30)" },
+  Medium: { color: "#853953", bg: "rgba(133,57,83,0.12)",  border: "rgba(133,57,83,0.35)"  },
+  High:   { color: "#ff8c00", bg: "rgba(255,140,0,0.12)",  border: "rgba(255,140,0,0.35)"  },
+};
+
+const Reports = () => {
+  const [reports, setReports] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  const [formData, setFormData] = useState({
+    location: "",
+    severity: "Low",
+    reason: "",
+    delayMinutes: "",
+    reportedAt: "",
+    clearedAt: ""
+  });
+
+  // Fetch reports
+  const fetchReports = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      console.log("📥 Fetching reports from backend...");
+      const res = await axios.get("http://localhost:5001/api/reports/all");
+      console.log("✅ Reports fetched successfully:", res.data);
+      setReports(res.data);
+    } catch (err) {
+      const errorMsg = err.response?.data?.error || err.message || "Failed to fetch reports";
+      console.error("❌ Error fetching reports:", errorMsg);
+      console.error("Full error:", err);
+      setError(errorMsg);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchReports();
+  }, []);
+
+  // Handle input
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  // Submit
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!formData.location || !formData.severity || !formData.reportedAt) {
+      alert("Please fill in all required fields ⚠️");
+      return;
+    }
+
+    try {
+      console.log("📤 Sending POST request with data:", formData);
+
+      const response = await axios.post(
+        "http://localhost:5001/api/reports/add",
+        formData,
+        { headers: { "Content-Type": "application/json" } }
+      );
+
+      console.log("✅ Response:", response.data);
+      alert("Report Added ✅");
+      fetchReports();
+
+      setFormData({
+        location: "",
+        severity: "Low",
+        reason: "",
+        delayMinutes: "",
+        reportedAt: "",
+        clearedAt: ""
+      });
+    } catch (err) {
+      console.error("❌ Error:", err.response?.data || err.message);
+      alert(`Error adding report: ${err.response?.data?.error || err.message} ❌`);
+    }
+  };
+
+  return (
+    <div style={{ background: "#F3F4F4", color: "#2C2C2C", minHeight: "100vh" }} className="py-12 px-6">
+      {/* Header */}
+      <div className="max-w-7xl mx-auto mb-8">
+        <h1 className="text-4xl font-bold mb-2" style={{ color: "#2C2C2C" }}>📋 Traffic Reports</h1>
+        <p style={{ color: "#666" }}>Manage and track all traffic incidents in real-time</p>
+      </div>
+
+      {/* Form Section */}
+      <div className="max-w-7xl mx-auto mb-8">
+        <div
+          className="bg-white rounded-xl p-6 shadow-md"
+          style={{ borderLeft: "4px solid #853953" }}
+        >
+          <h2 className="text-xl font-bold mb-6 flex items-center gap-2" style={{ color: "#2C2C2C" }}>
+            <PlusIcon size={22} color="#853953" />
+            New Traffic Report
+          </h2>
+
+          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {/* Location Input */}
+            <div className="md:col-span-2 lg:col-span-1">
+              <label className="block text-sm font-semibold mb-2" style={{ color: "#2C2C2C" }}>Location *</label>
+              <input
+                name="location"
+                placeholder="e.g., Main Street - Junction 5"
+                value={formData.location}
+                onChange={handleChange}
+                className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-[#853953] transition"
+                required
+              />
+            </div>
+
+            {/* Severity Select */}
+            <div>
+              <label className="block text-sm font-semibold mb-2" style={{ color: "#2C2C2C" }}>Severity *</label>
+              <select
+                name="severity"
+                value={formData.severity}
+                onChange={handleChange}
+                className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:border-[#853953] transition"
+              >
+                <option value="Low">🟢 Low</option>
+                <option value="Medium">🟡 Medium</option>
+                <option value="High">🔴 High</option>
+              </select>
+            </div>
+
+            {/* Reason Input */}
+            <div className="md:col-span-2 lg:col-span-1">
+              <label className="block text-sm font-semibold mb-2" style={{ color: "#2C2C2C" }}>Reason</label>
+              <input
+                name="reason"
+                placeholder="e.g., Accident, Congestion"
+                value={formData.reason}
+                onChange={handleChange}
+                className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-[#853953] transition"
+              />
+            </div>
+
+            {/* Delay Minutes */}
+            <div>
+              <label className="block text-sm font-semibold mb-2" style={{ color: "#2C2C2C" }}>Delay (min)</label>
+              <input
+                type="number"
+                name="delayMinutes"
+                placeholder="0"
+                value={formData.delayMinutes}
+                onChange={handleChange}
+                className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-[#853953] transition"
+              />
+            </div>
+
+            {/* Reported At */}
+            <div className="md:col-span-1 lg:col-span-1">
+              <label className="block text-sm font-semibold mb-2" style={{ color: "#2C2C2C" }}>Reported At *</label>
+              <input
+                type="datetime-local"
+                name="reportedAt"
+                value={formData.reportedAt}
+                onChange={handleChange}
+                className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:border-[#853953] transition"
+                required
+              />
+            </div>
+
+            {/* Cleared At */}
+            <div className="md:col-span-1 lg:col-span-1">
+              <label className="block text-sm font-semibold mb-2" style={{ color: "#2C2C2C" }}>Cleared At</label>
+              <input
+                type="datetime-local"
+                name="clearedAt"
+                value={formData.clearedAt}
+                onChange={handleChange}
+                className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:border-[#853953] transition"
+              />
+            </div>
+
+            {/* Submit Button */}
+            <button
+              type="submit"
+              className="md:col-span-2 lg:col-span-3 bg-[#853953] hover:bg-[#9d4a60] text-white font-bold py-3 rounded-lg transition duration-200 flex items-center justify-center gap-2 shadow-md"
+            >
+              <CheckIcon size={20} color="#fff" />
+              Submit Report
+            </button>
+          </form>
+        </div>
+      </div>
+
+      {/* Reports Table Section */}
+      <div className="max-w-7xl mx-auto">
+        <div className="bg-white rounded-xl p-6 shadow-md">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-xl font-bold" style={{ color: "#2C2C2C" }}>📊 All Reports</h2>
+            <button
+              onClick={fetchReports}
+              disabled={loading}
+              className="px-4 py-2 bg-[#853953] text-white rounded-lg hover:bg-[#9d4a60] transition disabled:opacity-50"
+            >
+              {loading ? "⏳ Loading..." : "🔄 Refresh"}
+            </button>
+          </div>
+
+          {error && (
+            <div style={{ background: "rgba(255,68,68,0.1)", border: "1px solid rgba(255,68,68,0.3)", borderRadius: "8px", padding: "12px", marginBottom: "16px", color: "#ff4444" }}>
+              <strong>⚠️ Error:</strong> {error}
+            </div>
+          )}
+
+          {loading ? (
+            <div style={{ textAlign: "center", padding: "48px", color: "#999" }}>
+              <div style={{ marginBottom: "12px", fontSize: "24px" }}>⏳</div>
+              <p>Loading reports...</p>
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead>
+                  <tr style={{ borderBottom: "2px solid #e5e7eb" }}>
+                    <th className="text-left py-3 px-4 font-semibold" style={{ color: "#2C2C2C" }}>Location</th>
+                    <th className="text-left py-3 px-4 font-semibold" style={{ color: "#2C2C2C" }}>Severity</th>
+                    <th className="text-left py-3 px-4 font-semibold" style={{ color: "#2C2C2C" }}>Reason</th>
+                    <th className="text-center py-3 px-4 font-semibold" style={{ color: "#2C2C2C" }}>Delay (min)</th>
+                    <th className="text-left py-3 px-4 font-semibold" style={{ color: "#2C2C2C" }}>Reported</th>
+                    <th className="text-left py-3 px-4 font-semibold" style={{ color: "#2C2C2C" }}>Cleared</th>
+                    <th className="text-center py-3 px-4 font-semibold" style={{ color: "#2C2C2C" }}>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {reports.length === 0 ? (
+                    <tr>
+                      <td colSpan="7" className="text-center py-8" style={{ color: "#999" }}>
+                        No reports yet. Add one to get started!
+                      </td>
+                    </tr>
+                ) : (
+                  reports.map((report) => {
+                    const rawSeverity = report.severity || "Low";
+                    
+                    // Normalize severity: handle both manual ("Low", "Medium", "High") and AI ("low", "moderate", "critical")
+                    const norm = typeof rawSeverity === "string" ? rawSeverity.toLowerCase() : "low";
+                    let severityLabel = "Low";
+                    
+                    if (norm === "high" || norm === "critical") {
+                      severityLabel = "High";
+                    } else if (norm === "medium" || norm === "moderate") {
+                      severityLabel = "Medium";
+                    } else {
+                      severityLabel = "Low";
+                    }
+                    
+                    const config = SEVERITY_CONFIG[severityLabel] || SEVERITY_CONFIG.Low;
+                    
+                    return (
+                      <tr
+                        key={report._id}
+                        style={{ borderBottom: "1px solid #e5e7eb" }}
+                        className="hover:bg-gray-50 transition"
+                      >
+                        <td className="py-3 px-4 font-medium" style={{ color: "#2C2C2C" }}>{report.location}</td>
+                        <td className="py-3 px-4">
+                          <span
+                            className="px-3 py-1 rounded-full text-xs font-bold"
+                            style={{
+                              color: config.color,
+                              backgroundColor: config.bg,
+                              border: `1px solid ${config.border}`
+                            }}
+                          >
+                            {severityLabel}
+                          </span>
+                        </td>
+                        <td className="py-3 px-4" style={{ color: "#666" }}>{report.reason || "—"}</td>
+                        <td className="py-3 px-4 text-center" style={{ color: "#666" }}>{report.delayMinutes || "—"}</td>
+                        <td className="py-3 px-4 text-sm" style={{ color: "#666" }}>
+                          {new Date(report.reportedAt).toLocaleString()}
+                        </td>
+                        <td className="py-3 px-4 text-sm">
+                          {report.clearedAt ? (
+                            <span style={{ color: "#4ade80" }}>
+                              {new Date(report.clearedAt).toLocaleString()}
+                            </span>
+                          ) : (
+                            <span style={{ color: "#ff8c00", fontWeight: "bold" }}>Active</span>
+                          )}
+                        </td>
+                        <td className="py-3 px-4 text-center">
+                          <button
+                            className="text-red-500 hover:text-red-600 transition"
+                            title="Delete report"
+                          >
+                            <TrashIcon size={18} color="#ff6b6b" />
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })
+                )}
+              </tbody>
+            </table>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Reports;

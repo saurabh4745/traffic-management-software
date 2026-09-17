@@ -1,0 +1,5 @@
+id: major_project
+pass: 12345678@
+mongodb+srv://major_project:12345678@@cluster0.y0xfqbi.mongodb.net/?appName=Cluster0
+
+mongodb+srv://major_project:1234@5678@cluster0.y0xfqbi.mongodb.net/?appName=Cluster0

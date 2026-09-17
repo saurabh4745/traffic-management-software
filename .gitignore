@@ -1,0 +1,18 @@
+# Secrets
+.env
+.env.*
+
+# Large/local files
+feed/
+videos/
+node_modules/
+
+# Exclude Live Drone Feed page
+drone-traffic-system/src/pages/LiveDroneFeed.jsx
+
+# System/build files
+.DS_Store
+dist/
+build/
+__pycache__/
+*.pyc
