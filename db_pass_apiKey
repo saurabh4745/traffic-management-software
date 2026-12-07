@@ -1,5 +1,6 @@
-id: major_project
-pass: 12345678@
-mongodb+srv://major_project:12345678@@cluster0.y0xfqbi.mongodb.net/?appName=Cluster0
-
-mongodb+srv://major_project:1234@5678@cluster0.y0xfqbi.mongodb.net/?appName=Cluster0
+# Credentials are NOT stored in this file anymore.
+# Put real values in backend/.env (gitignored), e.g.:
+#   MONGODB_URI=mongodb+srv://<db_username>:<db_password>@<cluster-host>/trafficDB?retryWrites=true&w=majority
+#   GEMINI_API_KEY=<your key>
+# and drone-traffic-system/.env:
+#   VITE_API_KEY=<your key>

@@ -1,51 +1,51 @@
 latitude,longitude,traffic_density,reason
-19.1068,73.0076,0.95,Heavy Traffic
-19.1080,73.0102,0.91,Accident
-19.1020,73.0045,0.78,Heavy Traffic
-19.1035,73.0067,0.55,Signal Issue
-19.1165,73.0110,0.88,Heavy Traffic
-19.1180,73.0132,0.42,Normal Flow
-19.1130,72.9995,0.67,Road Construction
-19.1145,73.0015,0.93,Accident
-19.1100,73.0080,0.82,Heavy Traffic
-19.1120,73.0100,0.61,Signal Issue
-19.1055,73.0025,0.38,Normal Flow
-19.1070,73.0045,0.49,Normal Flow
-19.1170,73.0085,0.76,Heavy Traffic
-19.1155,73.0065,0.71,Road Construction
-19.1160,73.0035,0.57,Signal Issue
-19.1155,73.0020,0.33,Normal Flow
-19.1105,73.0120,0.74,Event Crowd
-19.1120,73.0140,0.85,Heavy Traffic
-19.1045,73.0020,0.29,Normal Flow
-19.1050,73.0015,0.63,Road Construction
-19.1185,73.0100,0.80,Heavy Traffic
-19.1200,73.0125,0.44,Normal Flow
-19.1155,73.0045,0.69,Signal Issue
-19.1170,73.0025,0.97,Accident
-19.1095,73.0070,0.52,Heavy Traffic
-19.1105,73.0090,0.41,Normal Flow
-19.1045,73.0010,0.89,Heavy Traffic
-19.1050,73.0015,0.36,Normal Flow
-19.1180,73.0065,0.58,Road Construction
-19.1195,73.0090,0.73,Heavy Traffic
-19.1155,73.0025,0.66,Signal Issue
-19.1160,73.0035,0.47,Normal Flow
-19.1105,73.0070,0.81,Heavy Traffic
-19.1115,73.0090,0.90,Accident
-19.1045,73.0010,0.34,Normal Flow
-19.1050,73.0015,0.62,Road Construction
-19.1195,73.0080,0.77,Heavy Traffic
-19.1185,73.0075,0.55,Event Crowd
-19.1150,73.0015,0.31,Normal Flow
-19.1155,73.0030,0.48,Normal Flow
-19.1110,73.0085,0.86,Accident
-19.1120,73.0105,0.60,Signal Issue
-19.1050,73.0020,0.70,Heavy Traffic
-19.1055,73.0010,0.43,Normal Flow
-19.1190,73.0120,0.79,Event Crowd
-19.1180,73.0075,0.92,Heavy Traffic
-19.1150,73.0015,0.37,Normal Flow
-19.1160,73.0030,0.68,Signal Issue
-19.1105,73.0080,0.83,Heavy Traffic
-19.1040,73.0010,0.25,Normal Flow
+25.5308,84.8535,0.95,Heavy Traffic
+25.5320,84.8561,0.91,Accident
+25.5260,84.8504,0.78,Heavy Traffic
+25.5275,84.8526,0.55,Signal Issue
+25.5405,84.8569,0.88,Heavy Traffic
+25.5420,84.8591,0.42,Normal Flow
+25.5370,84.8454,0.67,Road Construction
+25.5385,84.8474,0.93,Accident
+25.5340,84.8539,0.82,Heavy Traffic
+25.5360,84.8559,0.61,Signal Issue
+25.5295,84.8484,0.38,Normal Flow
+25.5310,84.8504,0.49,Normal Flow
+25.5410,84.8544,0.76,Heavy Traffic
+25.5395,84.8524,0.71,Road Construction
+25.5400,84.8494,0.57,Signal Issue
+25.5395,84.8479,0.33,Normal Flow
+25.5345,84.8579,0.74,Event Crowd
+25.5360,84.8599,0.85,Heavy Traffic
+25.5285,84.8479,0.29,Normal Flow
+25.5290,84.8474,0.63,Road Construction
+25.5425,84.8559,0.80,Heavy Traffic
+25.5440,84.8584,0.44,Normal Flow
+25.5395,84.8504,0.69,Signal Issue
+25.5410,84.8484,0.97,Accident
+25.5335,84.8529,0.52,Heavy Traffic
+25.5345,84.8549,0.41,Normal Flow
+25.5285,84.8469,0.89,Heavy Traffic
+25.5290,84.8474,0.36,Normal Flow
+25.5420,84.8524,0.58,Road Construction
+25.5435,84.8549,0.73,Heavy Traffic
+25.5395,84.8484,0.66,Signal Issue
+25.5400,84.8494,0.47,Normal Flow
+25.5345,84.8529,0.81,Heavy Traffic
+25.5355,84.8549,0.90,Accident
+25.5285,84.8469,0.34,Normal Flow
+25.5290,84.8474,0.62,Road Construction
+25.5435,84.8539,0.77,Heavy Traffic
+25.5425,84.8534,0.55,Event Crowd
+25.5390,84.8474,0.31,Normal Flow
+25.5395,84.8489,0.48,Normal Flow
+25.5350,84.8544,0.86,Accident
+25.5360,84.8564,0.60,Signal Issue
+25.5290,84.8479,0.70,Heavy Traffic
+25.5295,84.8469,0.43,Normal Flow
+25.5430,84.8579,0.79,Event Crowd
+25.5420,84.8534,0.92,Heavy Traffic
+25.5390,84.8474,0.37,Normal Flow
+25.5400,84.8489,0.68,Signal Issue
+25.5345,84.8539,0.83,Heavy Traffic
+25.5280,84.8469,0.25,Normal Flow

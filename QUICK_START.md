@@ -145,7 +145,7 @@ curl http://localhost:5001/api/reports/all
 
 ### Backend (.env)
 ```
-MONGODB_URI=mongodb+srv://major_project:1234%405678@cluster0.y0xfqbi.mongodb.net/trafficDB
+MONGODB_URI=mongodb+srv://<db_username>:<db_password>@cluster0.y0xfqbi.mongodb.net/trafficDB
 PORT=5001
 ```
 

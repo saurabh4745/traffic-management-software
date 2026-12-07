@@ -234,14 +234,16 @@ export default function TrafficMap() {
         attributionControl: false,
       });
 
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-        subdomains: "abcd",
+      // OSM tiles (no API key) darkened via CSS filter on .dtm-dark-tiles
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        subdomains: "abc",
         maxZoom: 19,
-        attribution: "© OpenStreetMap © CARTO",
+        className: "dtm-dark-tiles",
+        attribution: "© OpenStreetMap",
       }).addTo(map);
 
       L.control.attribution({ prefix: false, position: "bottomleft" })
-        .addAttribution('<span style="color:#444;font-size:9px;font-family:\'Courier New\'">© OpenStreetMap · CartoDB Dark · DroneTrafficMonitor</span>')
+        .addAttribution('<span style="color:#444;font-size:9px;font-family:\'Courier New\'">© OpenStreetMap · DroneTrafficMonitor</span>')
         .addTo(map);
 
       L.control.zoom({ position: "bottomright" }).addTo(map);
@@ -567,6 +569,7 @@ export default function TrafficMap() {
         .leaflet-popup-content { margin: 0 !important; }
         .dtm-popup .leaflet-popup-content-wrapper { border-radius: 0 !important; }
         .leaflet-container { background: #0a060a !important; }
+        .dtm-dark-tiles { filter: invert(1) hue-rotate(180deg) brightness(0.8) contrast(0.9) saturate(0.5); }
         .leaflet-control-zoom {
           border: 1px solid rgba(133,57,83,0.25) !important;
           border-radius: 0 !important;

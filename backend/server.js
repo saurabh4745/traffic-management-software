@@ -7,8 +7,17 @@ const cors = require("cors");
 const app = express();
 
 // ✅ Middleware
+// Cloud Run / reverse proxies: needed so rate limiting sees the real client IP
+app.set("trust proxy", 1);
+
+// Allowed browser origins: local dev + any in CORS_ORIGINS (comma-separated)
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  ...(process.env.CORS_ORIGINS || "").split(",").map(o => o.trim().replace(/\/$/, "")).filter(Boolean),
+];
 app.use(cors({
-  origin: ["http://localhost:5173", "http://127.0.0.1:5173"],
+  origin: allowedOrigins,
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true
@@ -20,16 +29,18 @@ app.use(express.urlencoded({ limit: "10mb", extended: true }));
 // ✅ Logging
 app.use((req, res, next) => {
   console.log(`[${new Date().toISOString()}] ${req.method} ${req.path}`);
-  if (req.method === "POST" || req.method === "PUT") {
-    console.log("Request Body:", JSON.stringify(req.body, null, 2));
+  if (process.env.NODE_ENV !== "production" && (req.method === "POST" || req.method === "PUT")) {
+    console.log("Request Body:", JSON.stringify(req.body, null, 2).slice(0, 1000));
   }
   next();
 });
 
 // ✅ MongoDB Connection
-mongoose.connect(
-  "mongodb+srv://major_project:1234%405678@cluster0.y0xfqbi.mongodb.net/trafficDB?retryWrites=true&w=majority"
-)
+if (!process.env.MONGODB_URI) {
+  console.error("MONGODB_URI is not set in backend/.env");
+  process.exit(1);
+}
+mongoose.connect(process.env.MONGODB_URI)
 .then(() => console.log("MongoDB Connected ✅"))
 .catch(err => console.log("DB Error:", err));
 
@@ -48,6 +59,18 @@ mongoose.connection.once("open", async () => {
 const reportRoutes = require("./routes/reportRoutes");
 const authorityReportRoutes = require("./routes/authorityReport"); // ✅ NEW
 
+const rateLimit = require("express-rate-limit");
+const aiLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 10, // 10 AI/email calls per IP per minute
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many requests, please slow down." },
+});
+app.use(["/api/reports/analyze-frame", "/api/reports/generate-authority-report", "/api/reports/send-authority-email"], aiLimiter);
+
+const analyzeFrameRoutes = require("./routes/analyzeFrame");
+app.use("/api/reports", analyzeFrameRoutes);
 app.use("/api/reports", reportRoutes);
 app.use("/api/reports", authorityReportRoutes); // ✅ NEW
 
@@ -90,6 +113,6 @@ app.get("/", (req, res) => {
 // ✅ Start server
 const PORT = process.env.PORT || 5001;
 
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log(`Server running on port ${PORT}`);
 });

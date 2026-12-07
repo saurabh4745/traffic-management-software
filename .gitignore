@@ -7,12 +7,16 @@ feed/
 videos/
 node_modules/
 
-# Exclude Live Drone Feed page
-drone-traffic-system/src/pages/LiveDroneFeed.jsx
-
 # System/build files
 .DS_Store
 dist/
 build/
 __pycache__/
 *.pyc
+
+# Credential scratch files
+db_pass_apiKey
+
+# Firebase local cache/logs
+.firebase/
+firebase-debug.log

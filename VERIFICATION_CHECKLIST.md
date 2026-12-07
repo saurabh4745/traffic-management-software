@@ -271,8 +271,8 @@ npm run dev
 - Styling Config: `/drone-traffic-system/tailwind.config.js`
 
 ### API Keys
-- Gemini API: AIzaSyDnsVs5D6pjY28Zh9uBKxW-i-NEhM0Rc3c
-- MongoDB Connection: mongodb+srv://major_project:1234%405678@cluster0.y0xfqbi.mongodb.net/trafficDB
+- Gemini API: <YOUR_GEMINI_API_KEY>
+- MongoDB Connection: mongodb+srv://<db_username>:<db_password>@cluster0.y0xfqbi.mongodb.net/trafficDB
 
 ---
 

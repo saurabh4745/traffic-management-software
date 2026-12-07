@@ -20,7 +20,7 @@ A comprehensive drone-based traffic monitoring system with real-time incident ma
 - **Port:** 5001 (changed from 5000 due to macOS ControlCenter conflict)
 - **Framework:** Express.js with middleware support
 - **Database:** MongoDB Atlas (cluster: `trafficDB`)
-- **Connection String:** `mongodb+srv://major_project:1234%405678@cluster0.y0xfqbi.mongodb.net/trafficDB`
+- **Connection String:** `mongodb+srv://<db_username>:<db_password>@cluster0.y0xfqbi.mongodb.net/trafficDB`
 
 #### CORS Configuration
 - ✅ Fully configured for preflight requests
@@ -307,13 +307,13 @@ export default defineConfig({
 
 ### Backend (.env - Create if needed)
 ```
-MONGODB_URI=mongodb+srv://major_project:1234%405678@cluster0.y0xfqbi.mongodb.net/trafficDB
+MONGODB_URI=mongodb+srv://<db_username>:<db_password>@cluster0.y0xfqbi.mongodb.net/trafficDB
 PORT=5001
 ```
 
 ### Frontend (TrafficAnalytics.jsx)
 ```javascript
-GEMINI_API_KEY="AIzaSyDnsVs5D6pjY28Zh9uBKxW-i-NEhM0Rc3c"
+GEMINI_API_KEY="<YOUR_GEMINI_API_KEY>"
 ```
 ⚠️ Note: API key is currently in code - should be moved to `.env` for production
 

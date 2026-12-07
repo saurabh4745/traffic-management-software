@@ -1,0 +1,6 @@
+.env
+.env.*
+node_modules/
+ollama-backend/
+.DS_Store
+*.md

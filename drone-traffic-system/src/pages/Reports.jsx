@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { API_URL } from "../config";
 
 // ── Icons ─────────────────────────────────────────────────────────────────────
 function PlusIcon({ size = 20, color = "#853953" }) {
@@ -356,7 +357,7 @@ const Reports = () => {
     try {
       setLoading(true);
       setError(null);
-      const res = await axios.get("http://localhost:5001/api/reports/all");
+      const res = await axios.get(`${API_URL}/api/reports/all`);
       setReports(res.data);
     } catch (err) {
       setError(err.response?.data?.error || err.message || "Failed to fetch reports");
@@ -376,7 +377,7 @@ const Reports = () => {
       return;
     }
     try {
-      await axios.post("http://localhost:5001/api/reports/add", formData, {
+      await axios.post(`${API_URL}/api/reports/add`, formData, {
         headers: { "Content-Type": "application/json" }
       });
       setModal({ title: "REPORT LOGGED", message: "Traffic incident has been recorded in the system.", type: "success" });
@@ -392,7 +393,7 @@ const Reports = () => {
     setSendingReport(true);
     try {
       // 1. Fetch latest 15 reports
-      const res = await axios.get("http://localhost:5001/api/reports/all");
+      const res = await axios.get(`${API_URL}/api/reports/all`);
       const latestReports = res.data.slice(0, 15);
 
       if (latestReports.length === 0) {
@@ -403,7 +404,7 @@ const Reports = () => {
 
       // 2. Generate summary via Gemini
       const geminiRes = await axios.post(
-        "http://localhost:5001/api/reports/generate-authority-report",
+        `${API_URL}/api/reports/generate-authority-report`,
         { reports: latestReports }
       );
 
@@ -411,7 +412,7 @@ const Reports = () => {
 
       // 3. Send via Gmail
       await axios.post(
-        "http://localhost:5001/api/reports/send-authority-email",
+        `${API_URL}/api/reports/send-authority-email`,
         {
           subject: `[TRAFFIC ALERT] Automated Incident Summary — ${new Date().toLocaleDateString()}`,
           body: reportText,

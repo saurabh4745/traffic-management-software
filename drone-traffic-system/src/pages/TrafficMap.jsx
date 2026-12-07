@@ -228,20 +228,22 @@ export default function TrafficMap() {
 
       // 5. Init map
       const map = L.map(mapDivRef.current, {
-        center: [19.0330, 73.0200],
+        center: [25.5360, 84.8517],
         zoom: 13,
         zoomControl: false,
         attributionControl: false,
       });
 
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-        subdomains: "abcd",
+      // OSM tiles (no API key) darkened via CSS filter on .dtm-dark-tiles
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        subdomains: "abc",
         maxZoom: 19,
-        attribution: "© OpenStreetMap © CARTO",
+        className: "dtm-dark-tiles",
+        attribution: "© OpenStreetMap",
       }).addTo(map);
 
       L.control.attribution({ prefix: false, position: "bottomleft" })
-        .addAttribution('<span style="color:#444;font-size:9px;font-family:\'Courier New\'">© OpenStreetMap · CartoDB Dark · DroneTrafficMonitor</span>')
+        .addAttribution('<span style="color:#444;font-size:9px;font-family:\'Courier New\'">© OpenStreetMap · DroneTrafficMonitor</span>')
         .addTo(map);
 
       L.control.zoom({ position: "bottomright" }).addTo(map);
@@ -301,11 +303,11 @@ export default function TrafficMap() {
     if (status !== "ready") return;
 
     const zones = [
-      "High Traffic Zone - Vashi", 
-      "Accident Zone - Nerul", 
-      "Congestion Zone - Kharghar", 
-      "Event Zone - Belapur", 
-      "Construction Zone - Panvel"
+      "High Traffic Zone - IIT Patna Main Gate", 
+      "Accident Zone - Bihta Market", 
+      "Congestion Zone - Bihta-Sarmera Road", 
+      "Event Zone - IIT Patna Campus", 
+      "Construction Zone - NH-922 Bihta"
     ];
 
     const tick = () => {
@@ -406,7 +408,7 @@ export default function TrafficMap() {
             animation: "pdot 1.6s ease-in-out infinite",
           }}/>
           <span style={{ fontSize: 8, color: "#4ade80", fontWeight: "bold", letterSpacing: "0.12em" }}>
-            LIVE · MUMBAI, IN · {csvRows.length} DATA POINTS
+            LIVE · IIT PATNA, BIHTA · {csvRows.length} DATA POINTS
           </span>
         </div>
       </div>
@@ -566,6 +568,7 @@ export default function TrafficMap() {
         .leaflet-popup-content { margin: 0 !important; }
         .dtm-popup .leaflet-popup-content-wrapper { border-radius: 0 !important; }
         .leaflet-container { background: #0a060a !important; }
+        .dtm-dark-tiles { filter: invert(1) hue-rotate(180deg) brightness(0.8) contrast(0.9) saturate(0.5); }
         .leaflet-control-zoom {
           border: 1px solid rgba(133,57,83,0.25) !important;
           border-radius: 0 !important;
